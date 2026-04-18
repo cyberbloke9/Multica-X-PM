@@ -1,4 +1,4 @@
-.PHONY: dev server daemon cli multica build test migrate-up migrate-down sqlc seed clean setup start stop check worktree-env setup-main start-main stop-main check-main setup-worktree start-worktree stop-worktree check-worktree db-up db-down selfhost selfhost-stop
+.PHONY: dev server daemon cli multica build test migrate-up migrate-down sqlc seed clean setup start stop check check-mindmap check-mindmap-self-test worktree-env setup-main start-main stop-main check-main setup-worktree start-worktree stop-worktree check-worktree db-up db-down selfhost selfhost-stop
 
 MAIN_ENV_FILE ?= .env
 WORKTREE_ENV_FILE ?= .env.worktree
@@ -125,10 +125,21 @@ stop:
 			echo "✓ App processes stopped. Remote PostgreSQL was not affected." ;; \
 	esac
 
-# Full verification: typecheck + unit tests + Go tests + E2E
-check:
+# Full verification: mindmap drift + typecheck + unit tests + Go tests + E2E
+check: check-mindmap
 	$(REQUIRE_ENV)
 	@ENV_FILE="$(ENV_FILE)" bash scripts/check.sh
+
+# MINDMAP.md drift detector — ensures every top-level module is referenced.
+# Read CLAUDE.md / AGENTS.md for the read-before-code / update-after-code rule.
+check-mindmap:
+	@node scripts/check-mindmap.mjs
+
+# Verifies the drift detector itself rejects fabricated drift. Run when
+# changing scripts/check-mindmap.mjs; not wired into `make check` because
+# it is a correctness test of the tool, not of the repo.
+check-mindmap-self-test:
+	@node scripts/check-mindmap.test.mjs
 
 db-up:
 	@$(COMPOSE) up -d postgres

@@ -2,6 +2,26 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## MINDMAP.md — read before you code, update after you ship
+
+`MINDMAP.md` at the repo root is the **holy-grail map** of this codebase. It is the single source of truth for where things live, how subsystems talk to each other, and where a new feature plugs in.
+
+**Hard workflow rule — applies to every coding task, no exceptions:**
+
+1. **Before starting any work**, open `MINDMAP.md` and read §1–§4 plus §11 (Extension Points) plus the last few entries in §13 (Recent handoffs). Use it to locate the right files instead of re-exploring.
+2. **Before finishing any structural change** (new package, route, handler, migration, WS event, Zustand store, agent provider, skill mapping, runtime type, UX surface, env var, CI job, or anything listed in §11), update the matching section of `MINDMAP.md` **in the same commit as the code change**. Partial updates are worse than no update — they teach the next agent to distrust the map.
+3. **After finishing**, append an entry to §13 of `MINDMAP.md` naming the anchors you touched and any new invariants.
+
+### Dual-agent autonomous collaboration (Claude Code ↔ Codex)
+
+When Claude Code and Codex are executing a plan together autonomously — for example, one implements and the other reviews, or they split a milestone across issues — both agents follow an additional rule:
+
+- **On task claim**: each agent re-reads `MINDMAP.md` §13 to see what the peer changed since the plan started. Any anchor listed in a recent handoff entry must be re-read in full before coding begins.
+- **On task complete**: each agent appends a §13 entry *even if no structural section was touched*, so the peer can see the work happened. The entry must name the issue ID, the peer agent, and whether the peer is now unblocked.
+- **On conflicting edits to `MINDMAP.md`**: the newer commit wins, but the replacing agent must preserve the peer's §13 handoff entries — only §1–§12 body sections may be rewritten.
+
+This discipline is enforced by `scripts/check-mindmap.mjs` (invoked via `make check-mindmap`, which `make check` runs). The script fails CI if a top-level module exists without a reference in `MINDMAP.md`.
+
 ## Project Context
 
 Multica is an AI-native task management platform — like Linear, but with AI agents as first-class citizens.
