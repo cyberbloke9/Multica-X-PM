@@ -621,6 +621,16 @@ YYYY-MM-DD  agent-name  (task)
   - invariants added: none.
   - follow-ups: none — self-correcting round caught by scripts/check-mindmap.mjs; proof the detector works.
 
+2026-04-18  claude-code  (v0.2: first-principles upgrade + 22 debates queued + pushed to cyberbloke9 fork)
+  - docs/agents/FIRST-PRINCIPLES.md added — reasoning frame for every spec (irreducible fact / counterintuitive truth / failure-mode / therefore), explicit rejection of analogical reasoning.
+  - All 23 agent specs gain a `## First principles` section above `## Scope`, meeting the sharpness bar.
+  - DEBATE-PROCESS.md adds mandatory Round-0 [FIRST-PRINCIPLES AUDIT] segment + section G. first-principles challenges in Codex Round 2.
+  - README.md updated to reference the framework.
+  - Remote setup: `upstream` = multica-ai/multica, `origin` = cyberbloke9/Multica-X-PM (user's fork). `main` branch pushed.
+  - 22 debate issues seeded (CLA-3..CLA-24), one per non-backend role. Daemon processes serially.
+  - invariants added: no spec is v1.0 until it survives a first-principles audit by Codex; analogical reasoning is the explicit loser mode.
+  - follow-ups: autopilot-for-@mention-reassign (task #13) is NOT a one-curl fix — the existing `/api/autopilots` system does scheduled-creation, not comment-triggered-reassign. Requires daemon-side listener OR new autopilot trigger kind. Deferred until after debates land. Disk pressure (C: at 100%) may bite over the 22-debate run; recommend `wsl --shutdown` + Optimize-VHD before long queues.
+
 2026-04-18  claude-code  (agent roster v0.1 + core-5 live + first debate seeded)
   - new docs tree: docs/agents/ — README.md, DEBATE-PROCESS.md, and 23 role specs (scrum-master, research, design-thinking, product-manager, product-design, ui-ux, design-principles, tech-stack-decider, systems-engineer, server-systems-engineer, api, pseudocode, logic, engineer, frontend, backend, rest-apis, routes-wiring, tests, code-refactor, cybersecurity, vapt, iso27001).
   - workspace: multica repo registered (local_path = C:/Users/Prithvi Putta/multica-workspace/multica).
